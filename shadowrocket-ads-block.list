@@ -1,8 +1,8 @@
 # Shadowrocket 开屏广告屏蔽规则（整合版）
 # 基于 swipt-automation/official-swiplets 的 skip-chinese-ads App-SDK 对照（rules.ts，版本 0.2.0，commit ba62b7b，297 个 App / 35 个 SDK）
-# 域名来源：公开规则库 CatherineLorraine splash_sdk.conf / blackmatrix7 Advertising.list / ConnersHua RuleGo Advertising.list / anti-AD surge.txt / AdGuard、SMAdHosts、AWAvenue hosts，及 Sigmob 等官方文档。每个域名均有上述来源之一，没有凭空编的域名。
-# 域名数：130（去重后；原整合版 95 条 + 2026-12-13 同步上游 0.2.0 新增 35 条，原 95 条一条未删）
-# 实测说明：原 95 条作者自 2026-11-08 起长期实测（两组同开），开屏广告基本消失；2026-12-13 同步上游 0.2.0 新增 35 条，未经作者长期实测，逐条来源见下方注释；早期发烫经确认是充电原因，与规则无关。
+# 域名来源：公开规则库 CatherineLorraine splash_sdk.conf / blackmatrix7 Advertising.list / ConnersHua RuleGo Advertising.list / anti-AD surge.txt / AdGuard、SMAdHosts、AWAvenue hosts，及 Sigmob 等官方文档；深挖轮次另查官方插件文档（pub.dev）、Taku 帮助中心与 GitHub 代码搜索。每个域名均有上述来源之一，没有凭空编的域名。
+# 域名数：145（去重后；原整合版 95 条 + 2026-12-13 同步上游 0.2.0 新增 35 条 + 同日深挖未覆盖 SDK 新增 15 条，原有条目一条未删）
+# 实测说明：原 95 条作者自 2026-11-08 起长期实测（两组同开），开屏广告基本消失；2026-12-13 同步上游 0.2.0 新增 50 条，未经作者长期实测，逐条来源见下方注释；早期发烫经确认是充电原因，与规则无关。
 # 风险提示：下方后半部分含共享/配置/上报/通用 API 域，kepler.jd.com 会断第三方 App 内嵌京东购物入口，bytecdn.cn / tosv.byted.org 等可能断正文图片/视频，相关注释已逐条保留；介意者自行删对应行。
 # 共享正文裸域（toutiao.com / qq.com / baidu.com / jd.com / snssdk.com / pstatp.com / youku.com / jpush.cn 等）一律未拦，只拦广告专用子域/专用域。
 # 格式：Shadowrocket 规则，DOMAIN-SUFFIX,<域名>,REJECT
@@ -93,11 +93,20 @@ DOMAIN-SUFFIX,xlog.jd.com,REJECT
 DOMAIN-SUFFIX,anythinktech.com,REJECT
 DOMAIN-SUFFIX,toponad.com,REJECT
 
-# --- sdm（SDM，12 个 App）---
-# 公开规则库批量匹配无收录，未覆盖，不猜。见 README。
+# --- sdm（酷盈 Smartdigimkt，12 个 App）---
+# 身份：Taku 帮助中心 SDMSplashAd 等类在酷盈 Adx 章节；隐私政策包名 com.smartdigimkt.sdk、广州数链通，隐私域 statisticslinks.com。
+# adx-strategy-api-cn.statisticslinks.com：AWAvenue 收录，酷盈 ADX 策略 API 子域（单源，与官方隐私域同根）。根域为官网/隐私站，不整拦。
+DOMAIN-SUFFIX,adx-strategy-api-cn.statisticslinks.com,REJECT
+# da.statisticslinks.com：AWAvenue 收录（单源）。
+DOMAIN-SUFFIX,da.statisticslinks.com,REJECT
 
-# --- cxh（CXH，10 个 App）---
-# 公开规则库批量匹配无收录，未覆盖，不猜。见 README。
+# --- cxh（CXHAdSDK，10 个 App）---
+# 身份：BWT 广告 SDK iOS 端 Pod CXHAdSDK/GDT、CXHAdSDK/BU，疑属极准 ProAdSDK 家族白牌渠道构建（推断）。
+# ad.bwton.com：公开去广告规则收录（如 fmz200/wool_scripts）；BWT 广告 SDK 域名。
+# bwton.com 根域为八维通官网，只拦此广告子域，绝不整域拦。
+DOMAIN-SUFFIX,ad.bwton.com,REJECT
+# adimage.bwton.com：公开去广告清单收录，与 admin.hzjizhun.cn 并列，疑似 cxh/极准家族素材域，候选。
+DOMAIN-SUFFIX,adimage.bwton.com,REJECT
 
 # --- pangle（穿山甲国际版，9 个 App）---
 # 与 csj 共用同一批域名（pangle.io / pangle.cn / pangleglobal.com 已在 csj 组），无额外域名。
@@ -116,8 +125,11 @@ DOMAIN-SUFFIX,adfunlink.com,REJECT
 # xadsmartget.adgain.cn：两个通用列表一致收录，无官方文档。
 DOMAIN-SUFFIX,xadsmartget.adgain.cn,REJECT
 
-# --- cjzf（CJZF，8 个 App）---
-# 公开规则库批量匹配无收录，未覆盖，不猜。见 README。
+# --- cjzf（CJZF，8 个 App，候选）---
+# 身份未坐实：类名与 cxh 逐字平行且多 App 共现，疑同为极准 ProAdSDK 家族渠道构建，无 cjzf 专属出处。
+# admin.hzjizhun.cn：极准/极光插件官方文档 requestDomain、DCloud 插件广告数据发送地址（官方出处，家族默认请求域）；
+# 对 cjzf 属家族推断候选覆盖。hzjizhun.com 为极准官网/隐私站，只拦此请求子域。
+DOMAIN-SUFFIX,admin.hzjizhun.cn,REJECT
 
 # ============================================================
 # 以下为原待验证组（38 条），2026-12-13 经长期实测后并入整合版。
@@ -283,13 +295,32 @@ DOMAIN-SUFFIX,ada.baidu.com,REJECT
 # 与上游 hc 标识的对应关系未确认，属候选覆盖，域名本身为广告 SSP 域。
 DOMAIN-SUFFIX,hc-ssp.sm.cn,REJECT
 
+# --- nad（百度内部商业广告 SDK，4 个 App）---
+# 身份：百度 Nairobi/Nad 框架（com.baidu.nadcore），使用方含地图/贴吧/输入法等，与 App 集吻合；开屏主请求走上方百度组。
+# wangmeng.baidu.com：百度网盟广告域，多公开名单收录。
+DOMAIN-SUFFIX,wangmeng.baidu.com,REJECT
+# eclick.baidu.com：广告点击域，公开名单收录（单源）。
+DOMAIN-SUFFIX,eclick.baidu.com,REJECT
+# ubmcmm.baidustatic.com：广告素材子域，AdGuard 等多名单收录。baidustatic.com 为共享 CDN，只拦具体子域。
+DOMAIN-SUFFIX,ubmcmm.baidustatic.com,REJECT
+# dup.baidustatic.com：广告素材子域，AdGuard 收录。
+DOMAIN-SUFFIX,dup.baidustatic.com,REJECT
+# cpro.baidustatic.com / cpro2.baidustatic.com：baidustatic 版 cpro 广告域，公开文章/名单收录（单源）。
+DOMAIN-SUFFIX,cpro.baidustatic.com,REJECT
+DOMAIN-SUFFIX,cpro2.baidustatic.com,REJECT
+# 以下为广告点击/日志上报子域，多公开名单收录。
+DOMAIN-SUFFIX,cbjslog.baidu.com,REJECT
+DOMAIN-SUFFIX,als.baidu.com,REJECT
+DOMAIN-SUFFIX,nsclick.baidu.com,REJECT
+DOMAIN-SUFFIX,nsclickvideo.baidu.com,REJECT
+
+# --- bdnc（百度自有开屏，2 个 App）---
+# 无可分离专属域：百度网盘/一刻相册广告走百度组（mobads/cpro/afd 等）+ 穿山甲等联盟域，靠各组覆盖；pan.baidu.com 等业务域不整拦。
+# --- dn（NGA 聚合层，1 个 App）---
+# 身份：NGA 官方清单 com.donews.admediation 聚合层，被聚合的优量汇/穿山甲/快手/百度/倍孜/极光/章鱼/趣盟/ToBid/Sigmob 等均已覆盖；dn 本身无自有请求域出处。
+# --- fln（弹窗关闭组 2 个 App，候选）---
+# 身份推断为 Funlink 泛连（FLAdSDKManager 类前缀、班级小管家隐私清单列 Funlink SDK）；ads/adtracker.adfunlink.com 已被上方 flink 组 adfunlink.com 后缀覆盖，无需新增。
 # --- cxjs（6 个 App，未覆盖）---
-# 公开规则库（blackmatrix7/ConnersHua/anti-AD/AWAvenue/SMAdHosts/luestr）批量匹配无收录，不猜。见 README。
-# --- nad（4 个 App，未覆盖）---
-# 公开库无专属收录；出现在百度系 App，靠百度组覆盖。见 README。
-# --- bdnc（百度自有开屏，2 个 App，未覆盖）---
-# 公开库无 bdnc 专属域收录，靠百度组覆盖。见 README。
-# --- dn（1 个 App，未覆盖）---
-# 公开库无收录，身份未确认。见 README。
+# 身份未确认：类名全网零命中，6 个 App 第三方清单交集无法建立（唯一小众线索 Ubix 已单独覆盖）；无可证广告请求域，需抓包定性。
 # --- nangua（1 个 App，未覆盖）---
-# 公开库无收录，身份未确认。见 README。
+# 身份未确认：CQSplash 类名零命中，威锋无公开 SDK 清单；无可证广告请求域，需抓包定性。

@@ -1,6 +1,6 @@
 # Shadowrocket 开屏广告屏蔽规则
 
-一份给小火箭（Shadowrocket）用的域名拦截规则集，用来屏蔽中文 App 的开屏广告。共 **130 条**域名，格式 `DOMAIN-SUFFIX,<域名>,REJECT`。
+一份给小火箭（Shadowrocket）用的域名拦截规则集，用来屏蔽中文 App 的开屏广告。共 **145 条**域名，格式 `DOMAIN-SUFFIX,<域名>,REJECT`。
 
 ## 这是什么、怎么来的
 
@@ -16,9 +16,10 @@
 - privacy-protection-tools/anti-AD，`anti-ad.net/surge.txt`
 - AdGuard 过滤器 / 2Gardon SMAdHosts / TG-Twilight AWAvenue-Ads-Rule hosts（含 issue #48 的京东广告 SDK 域名）
 - 官方文档（Sigmob 竞价接口、友盟、TopOn 等）
+- 深挖轮次另查官方插件文档（pub.dev）、Taku 帮助中心与 GitHub 代码搜索
 - 另有少量域名经实测请求日志核对出现过；已被后缀覆盖的子域不重复成行（如 `sdk.e.qq.com` 被 `e.qq.com` 覆盖）。
 
-## 覆盖情况（26 / 35 个 SDK）
+## 覆盖情况（32 / 35 个 SDK）
 
 | SDK | 覆盖 App 数 | 域名条数 | 说明 |
 |---|---|---|---|
@@ -52,19 +53,25 @@
 | umeng 友盟（弹窗关闭组） | 30 | 3 | 主要是统计/推送 |
 | tmead（弹窗关闭组） | 9 | 3 | 未经开屏场景单独验证 |
 | hc（弹窗关闭组，候选） | 18 | 1 | hc-ssp.sm.cn 神马 SSP，四库收录，与 hc 标识对应未确认 |
+| sdm 酷盈 Smartdigimkt | 12 | 2 | adx-strategy-api-cn/da.statisticslinks.com，AWAvenue 收录（单源）；根域为官网/隐私站不整拦 |
+| cxh CXHAdSDK | 10 | 2 | ad.bwton.com，公开去广告规则收录（如 fmz200/wool_scripts），BWT 广告 SDK 域名；adimage.bwton.com 疑似 cxh/极准家族素材域（候选）；bwton.com 根域为官网不整拦 |
+| cjzf（候选） | 8 | 1 | admin.hzjizhun.cn 极准家族默认请求域（官方文档出处），cjzf 身份为家族推断 |
+| nad 百度内部广告 SDK | 4 | 10 | wangmeng/eclick.baidu.com、baidustatic 广告素材子域、点击/日志上报子域、百度通用广告域补条；开屏主请求走百度组 |
+| bdnc 百度自有开屏 | 2 | 与百度组共用 | 无可分离专属域，靠百度组+穿山甲等联盟域覆盖 |
+| dn NGA 聚合层 | 1 | 靠下游覆盖 | com.donews.admediation 聚合层，被聚合 SDK 均已覆盖，本身无自有请求域 |
+| fln（弹窗关闭组，候选） | 2 | 已在 flink 组 | 推断为 Funlink 泛连，ads/adtracker.adfunlink.com 已被 adfunlink.com 后缀覆盖 |
 
-合计 130 条。覆盖计数口径：bytedance 与 csj 同属字节域名家族、tencent 与 gdt 共用、pangle 已在 csj 组，故计覆盖；dcloud 为聚合框架，开屏靠渠道组覆盖、另有 dcad01.com 业务域，故计覆盖。其中 oneAd 为候选覆盖、jiguang 仅覆盖天目、meishu/qumeng/octopus 等聚合类只断自有广告与聚合配置，下游靠各组覆盖。共享正文裸域（toutiao.com、qq.com、baidu.com、jd.com、snssdk.com、pstatp.com、youku.com、jiguang.cn/jpush.cn 等）一律未拦，只拦专用子域/专用域。
+合计 145 条。覆盖计数口径：bytedance 与 csj 同属字节域名家族、tencent 与 gdt 共用、pangle 已在 csj 组，故计覆盖；dcloud 为聚合框架，开屏靠渠道组覆盖、另有 dcad01.com 业务域，故计覆盖。其中 oneAd/cjzf/fln 为候选覆盖、jiguang 仅覆盖天目、meishu/qumeng/octopus 等聚合类只断自有广告与聚合配置，下游靠各组覆盖；bdnc 靠百度组、dn 靠被聚合 SDK 覆盖。共享正文裸域（toutiao.com、qq.com、baidu.com、jd.com、snssdk.com、pstatp.com、youku.com、jiguang.cn/jpush.cn 等）一律未拦，只拦专用子域/专用域。
 
-### 未覆盖的 SDK（9 个，公开库无收录，不猜）
+### 未覆盖的 SDK（3 个，深挖后仍无可证域名）
 
-已用现成公开库原文批量匹配（blackmatrix7、ConnersHua、anti-AD、AWAvenue、SMAdHosts、luestr 广告平台拦截器），以下在库里无对应收录：
+2026-12-13 深挖剩余未覆盖 SDK（先认身份：类名/隐私政策/Pod 名反查，再查官方文档、GitHub、社区、公开库）：sdm 认出酷盈、cxh 认出 CXHAdSDK（疑极准家族）、nad 认出百度内部广告 SDK、dn 认出 NGA 聚合层、fln 推断 Funlink，均已补域或确认靠现有组覆盖（见上表）。仍未覆盖：
 
-- **xhLaunchAd（17 个 App）**：开源开屏 UI 组件（CoderZhuXH/XHLaunchAd），素材 URL/本地图片由宿主 App 下发，无 SDK 服务器域名可拦，靠宿主广告渠道组覆盖。
-- **sdm（12）、cxh（10）、cjzf（8）、cxjs（6）、dn（1）、nangua（1）**：公开库无收录，身份亦未确认。
-- **nad（4）、bdnc（2，百度自有开屏）**：无专属域收录，靠百度组覆盖。
-- 弹窗关闭组 **fln（2）** 公开库无收录；hc 已加候选域（见上表）。
+- **xhLaunchAd（17 个 App）**：开源开屏 UI 组件（CoderZhuXH/XHLaunchAd），素材 URL/本地图片由宿主 App 下发，无 SDK 服务器域名可拦，靠宿主广告渠道组覆盖。与 dn/bdnc 不同：宿主可自有服务器下发广告，无确定渠道可拦，故计未覆盖。
+- **cxjs（6 个 App）**：类名 `(?:YS)?CXJS|ZJJS SkipView` 全网零命中，6 个 App 第三方 SDK 清单交集无法建立（唯一小众线索 Ubix 已单独覆盖），无可证广告请求域，需抓包定性。
+- **nangua（1 个 App，威锋）**：类名 `CQSplashSkip/Cover` 零命中，威锋无公开第三方 SDK 清单，无可证广告请求域，需抓包定性。
 
-这些 SDK 的 App 开屏广告仍可能出现（多数 App 同时接已覆盖 SDK，实际仍可能被拦），需要抓包找域名或等公开库更新。
+这 3 个的 App 多数同时接已覆盖 SDK，开屏实际仍可能被拦；cxjs/nangua 要补只能抓包找域。
 
 ## 用法（Shadowrocket）
 
@@ -79,7 +86,7 @@
 ## 实测结论
 
 - 作者自 **2026-11-08** 起长期实测：开屏广告基本消失；**收益类（激励视频）广告仍在，属正常**，那是用户主动点的、走另外的接口，不在开屏这套域名里。
-- 最初规则分两组：默认组 57 条 + 待验证组 38 条（共享/配置/上报/通用 API 域）。待验证组长期实测可行后，**2026-12-13 整合为一份 95 条**；同日同步上游 0.2.0（297 App / 35 SDK），新增 35 条至 **130 条**，新增域名未经作者长期实测，逐条来源见规则注释。
+- 最初规则分两组：默认组 57 条 + 待验证组 38 条（共享/配置/上报/通用 API 域）。待验证组长期实测可行后，**2026-12-13 整合为一份 95 条**；同日同步上游 0.2.0（297 App / 35 SDK），新增 35 条至 130 条，同日深挖未覆盖 SDK 再新增 15 条至 **145 条**，新增域名未经作者长期实测，逐条来源见规则注释。
 - 早期曾以为启用待验证组导致手机发烫，后确认是充电原因，与规则无关；两组同开长期使用无发烫问题。
 
 ## 风险
@@ -92,11 +99,12 @@
 
 ## 验证
 
-同步上游 0.2.0 时用程序校验（2026-12-13）：130 条、去重无重复、格式全合法，且原整合版 95 条是新集合的子集（一条未删），新增 35 条。
+同步上游 0.2.0 并深挖未覆盖 SDK 时用程序校验（2026-12-13）：145 条、去重无重复、格式全合法，且原 144 条是新集合的子集（一条未删），本轮新增 1 条，覆盖表条数求和 145。
 
 ```
-rule_lines=130 unique=130 bad_format=[] duplicates=[]
-original_95_subset_of_new=True new_domains=35
+rule_lines=145 unique=145 bad_format=[] duplicates=0
+original_144_subset_of_new=True new_domains=1
+readme_table_domain_sum=145
 ALL CHECKS PASSED
 ```
 
