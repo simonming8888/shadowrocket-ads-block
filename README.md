@@ -75,6 +75,12 @@
 
 ## 用法（Shadowrocket）
 
+**一键安装模块（最省事）**：iPhone 上点这个链接，自动跳小火箭安装并启用：
+[点我安装去广告模块](shadowrocket://install?module=https://cdn.jsdelivr.net/gh/simonming8888/shadowrocket-ads-block@main/shadowrocket-ads-block.sgmodule)
+（链接打不开就复制到 Safari 打开；模块文件是 `shadowrocket-ads-block.sgmodule`，内含全部 145 条规则。）
+
+**手动加规则集**：
+
 1. 小火箭 → 配置 → ⓘ → 规则 → 右上角 + → 添加规则集。
 2. 类型选 **RULE-SET**，粘贴规则文件的 URL，策略选 **REJECT**。两个链接二选一，可直接复制粘贴：
    - GitHub raw：https://raw.githubusercontent.com/simonming8888/shadowrocket-ads-block/main/shadowrocket-ads-block.list
