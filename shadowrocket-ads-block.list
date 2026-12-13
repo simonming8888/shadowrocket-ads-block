@@ -1,0 +1,180 @@
+# Shadowrocket 开屏广告屏蔽规则（整合版）
+# 基于 swipt-automation/official-swiplets 的 skip-chinese-ads App-SDK 对照（rules.ts，commit c15eefc38bced2c3414cb584903328bd2bac5b19）
+# 域名来源：公开规则库 CatherineLorraine splash_sdk.conf / blackmatrix7 Advertising.list / ConnersHua RuleGo Advertising.list / anti-AD surge.txt / AdGuard、SMAdHosts、AWAvenue hosts，及 Sigmob 等官方文档。每个域名均有上述来源之一，没有凭空编的域名。
+# 域名数：95（去重后；原默认组 57 条 + 原待验证组 38 条，2026-12-13 整合为一份）
+# 实测说明：作者自 2026-11-08 起长期实测（两组同开，含原待验证组），开屏广告基本消失，两组同开长期实测可行，整合版与之域名集合完全一致；早期曾出现发烫，长期使用后确认可行、未再报告发烫，不保证所有设备都无发烫。
+# 风险提示：下方后半部分含共享/配置/上报/通用 API 域，kepler.jd.com 会断第三方 App 内嵌京东购物入口，bytecdn.cn / tosv.byted.org 等可能断正文图片/视频，相关注释已逐条保留；介意者自行删对应行。
+# 共享正文裸域（toutiao.com / qq.com / baidu.com / jd.com / snssdk.com / pstatp.com 等）一律未拦，只拦专用子域。
+# 格式：Shadowrocket 规则，DOMAIN-SUFFIX,<域名>,REJECT
+# License: GPL-3.0（见仓库 LICENSE）
+
+# --- csj（穿山甲，117 个 App）---
+DOMAIN-SUFFIX,ad.toutiao.com,REJECT
+# adcdn.bytecdn.cn 与下方 bytecdn.cn 后缀冗余，保留作用户删 bytecdn.cn 时的兜底
+DOMAIN-SUFFIX,adcdn.bytecdn.cn,REJECT
+DOMAIN-SUFFIX,csjplatform.toutiao.com,REJECT
+DOMAIN-SUFFIX,pangle.cn,REJECT
+DOMAIN-SUFFIX,pangle.io,REJECT
+DOMAIN-SUFFIX,pangleglobal.com,REJECT
+DOMAIN-SUFFIX,pangolin-dsp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+DOMAIN-SUFFIX,pangolinsdk.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao-b.com,REJECT
+
+# --- gdt（广点通 / 优量汇，110 个 App）---
+DOMAIN-SUFFIX,adsdk.qq.com,REJECT
+DOMAIN-SUFFIX,adsfile.qq.com,REJECT
+DOMAIN-SUFFIX,adsworld.qq.com,REJECT
+DOMAIN-SUFFIX,e.qq.com,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN-SUFFIX,gdtimg.com,REJECT
+DOMAIN-SUFFIX,pgdt.gtimg.cn,REJECT
+DOMAIN-SUFFIX,ugdtimg.com,REJECT
+
+# --- baidu（百度百青藤，53 个 App）---
+DOMAIN-SUFFIX,adm.baidu.com,REJECT
+DOMAIN-SUFFIX,adscdn.baidu.com,REJECT
+DOMAIN-SUFFIX,bdadsp.com,REJECT
+DOMAIN-SUFFIX,cbjs.baidu.com,REJECT
+DOMAIN-SUFFIX,cpro.baidu.com,REJECT
+DOMAIN-SUFFIX,cpro2.baidu.com,REJECT
+DOMAIN-SUFFIX,mobads-logs.baidu.com,REJECT
+DOMAIN-SUFFIX,mobads.baidu.com,REJECT
+DOMAIN-SUFFIX,mssp.baidu.com,REJECT
+DOMAIN-SUFFIX,pos.baidu.com,REJECT
+DOMAIN-SUFFIX,union.baidu.com,REJECT
+
+# --- kuaishou（快手磁力引擎，51 个 App）---
+DOMAIN-SUFFIX,ad.kuaishou.com,REJECT
+DOMAIN-SUFFIX,ad.partner.gifshow.com,REJECT
+DOMAIN-SUFFIX,adbkwai.com,REJECT
+DOMAIN-SUFFIX,adcom.gifshow.com,REJECT
+DOMAIN-SUFFIX,adkwai.com,REJECT
+DOMAIN-SUFFIX,adse.kuaishou.com,REJECT
+DOMAIN-SUFFIX,adservice.gifshow.com,REJECT
+DOMAIN-SUFFIX,adukwai.com,REJECT
+DOMAIN-SUFFIX,api-ad.kuaishou.com,REJECT
+DOMAIN-SUFFIX,cm.ad.gifshow.com,REJECT
+DOMAIN-SUFFIX,e.kuaishou.cn,REJECT
+DOMAIN-SUFFIX,e.kuaishou.com,REJECT
+DOMAIN-SUFFIX,union.kuaishou.com,REJECT
+
+# --- beizi（倍孜 AdScope，40 个 App）---
+DOMAIN-SUFFIX,beizi.biz,REJECT
+
+# --- ubix（UBiX，27 个 App）---
+# ubixioe.com 与 UBiX 的关联仅见于通用去广告列表，无官方证据（UBiX 官网是 ubixai.com）。
+DOMAIN-SUFFIX,ubixioe.com,REJECT
+
+# --- sigmob（Sigmob，24 个 App）---
+DOMAIN-SUFFIX,sigmob.cn,REJECT
+DOMAIN-SUFFIX,sigmob.com,REJECT
+
+# --- gdt / tencent（广点通，110+23 个 App，含腾讯变体）---
+# 无额外域名，与 gdt 共用 gdt.qq.com / e.qq.com 等。
+
+# --- jd（京东 JAD，22 个 App）---
+DOMAIN-SUFFIX,ads-union.jd.com,REJECT
+DOMAIN-SUFFIX,ads.union.jd.com,REJECT
+DOMAIN-SUFFIX,bdsp.x.jd.com,REJECT
+DOMAIN-SUFFIX,skdisplay.jd.com,REJECT
+DOMAIN-SUFFIX,xlog.jd.com,REJECT
+
+# --- bytedance（字节 BDA，20 个 App）---
+# 无自有专用域名，与 csj/穿山甲共用 pangolin/snssdk 家族域名，见 csj 组。
+
+# --- xhLaunchAd（XHLaunchAd，15 个 App）---
+# 未找到可靠专用域名，未覆盖。见 README。
+
+# --- tobid（TopOn / WindMill，12 个 App）---
+DOMAIN-SUFFIX,anythinktech.com,REJECT
+DOMAIN-SUFFIX,toponad.com,REJECT
+
+# --- sdm（SDM，11 个 App）---
+# 未找到可靠专用域名，未覆盖。见 README。
+
+# --- cxh（CXH，9 个 App）---
+# 未找到可靠专用域名，未覆盖。见 README。
+
+# --- pangle（穿山甲国际版）---
+# 与 csj 共用同一批域名（pangle.io / pangle.cn / pangleglobal.com 已在 csj 组），无额外域名。
+
+# --- dcloud（DCloud uni-ad，7 个 App）---
+# 未找到可靠专用域名，未覆盖。见 README。
+
+# --- flink（FLink，7 个 App）---
+# 未找到可靠专用域名，未覆盖。见 README。
+
+# --- adgain（AdGain，6 个 App）---
+# xadsmartget.adgain.cn：两个通用列表一致收录，无官方文档。
+DOMAIN-SUFFIX,xadsmartget.adgain.cn,REJECT
+
+# --- cjzf（CJZF，5 个 App）---
+# 未找到可靠专用域名，未覆盖。见 README。
+
+# ============================================================
+# 以下为原待验证组（38 条），2026-12-13 经长期实测后并入整合版。
+# 含共享/配置/上报/通用 API 域，逐条警告注释保留；某 App 异常时先删对应行排查。
+# ============================================================
+
+# --- baidu ---
+DOMAIN-SUFFIX,hm.baidu.com,REJECT
+
+# --- csj ---
+DOMAIN-SUFFIX,ad.snssdk.com,REJECT
+DOMAIN-SUFFIX,api.snssdk.com,REJECT
+DOMAIN-SUFFIX,buy.toutiao.com,REJECT
+# bytecdn.cn：字节通用 CDN（splash_sdk.conf 素材 CDN 组，与广告子域 adcdn.bytecdn.cn 并列），拦后缀会连正文图片/视频素材一起断。
+DOMAIN-SUFFIX,bytecdn.cn,REJECT
+DOMAIN-SUFFIX,dsp.toutiao.com,REJECT
+DOMAIN-SUFFIX,extlog.snssdk.com,REJECT
+DOMAIN-SUFFIX,isub.snssdk.com,REJECT
+DOMAIN-SUFFIX,log.snssdk.com,REJECT
+DOMAIN-SUFFIX,mon.snssdk.com,REJECT
+DOMAIN-SUFFIX,pangolin.snssdk.com,REJECT
+DOMAIN-SUFFIX,partner.toutiao.com,REJECT
+# tosv.byted.org：字节对象存储素材域，广告素材与正文素材共用，拦了可能断正文图片/视频。
+DOMAIN-SUFFIX,tosv.byted.org,REJECT
+
+# --- gdt/tencent ---
+DOMAIN-SUFFIX,beacon.qq.com,REJECT
+DOMAIN-SUFFIX,btrace.qq.com,REJECT
+DOMAIN-SUFFIX,l.qq.com,REJECT
+
+# --- jd ---
+# 京东组说明：ads-union.jd.com、ads.union.jd.com、skdisplay.jd.com、xlog.jd.com、bdsp.x.jd.com 见上方 jd 组（bdsp.x.jd.com 来源为 blackmatrix7 DOMAIN-KEYWORD 转写）；以下为 issue #48 / AWAvenue 系域名（dsp-x、kepler、knicks、mapi、orbit）等。
+DOMAIN-SUFFIX,c-nfa.jd.com,REJECT
+DOMAIN-SUFFIX,cc.m.jd.com,REJECT
+DOMAIN-SUFFIX,ccc-x.jd.com,REJECT
+DOMAIN-SUFFIX,cm.jd.com,REJECT
+# dgstatic.jd.com：京东静态资源域（JS/CSS/图片），拦了可能导致京东 App 页面样式/功能异常。
+DOMAIN-SUFFIX,dgstatic.jd.com,REJECT
+# dsp-x.jd.com：与 knicks/mapi/orbit 同出自 AWAvenue issue #48 同一批用户提交。
+DOMAIN-SUFFIX,dsp-x.jd.com,REJECT
+DOMAIN-SUFFIX,du.jd.com,REJECT
+# img-x.jd.com：京东图片 CDN，正文商品图走这里，拦了商品图加载失败。
+DOMAIN-SUFFIX,img-x.jd.com,REJECT
+DOMAIN-SUFFIX,janapi.jd.com,REJECT
+DOMAIN-SUFFIX,jcm.jd.com,REJECT
+# kepler.jd.com：京东开普勒是开放平台，承接第三方 App 内嵌京东购物入口（36氪报道手机百度“京东特供”入口由京东开普勒承接），拦了会断第三方 App 的购物入口，不只影响京东 App。
+DOMAIN-SUFFIX,kepler.jd.com,REJECT
+DOMAIN-SUFFIX,keplerapi.jd.com,REJECT
+DOMAIN-SUFFIX,knicks.jd.com,REJECT
+DOMAIN-SUFFIX,mapi.m.jd.com,REJECT
+DOMAIN-SUFFIX,orbit.jd.com,REJECT
+
+# --- kuaishou ---
+DOMAIN-SUFFIX,js-ad.a.yximgs.com,REJECT
+
+# --- tmead(close) ---
+DOMAIN-SUFFIX,tmead.y.qq.com,REJECT
+DOMAIN-SUFFIX,tmeadbak.y.qq.com,REJECT
+DOMAIN-SUFFIX,tmeadcomm.y.qq.com,REJECT
+
+# --- umeng(close) ---
+DOMAIN-SUFFIX,umeng.com,REJECT
+DOMAIN-SUFFIX,umengcloud.com,REJECT
+DOMAIN-SUFFIX,umtrack.com,REJECT
