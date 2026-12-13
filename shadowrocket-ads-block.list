@@ -2,7 +2,7 @@
 # 基于 swipt-automation/official-swiplets 的 skip-chinese-ads App-SDK 对照（rules.ts，commit c15eefc38bced2c3414cb584903328bd2bac5b19）
 # 域名来源：公开规则库 CatherineLorraine splash_sdk.conf / blackmatrix7 Advertising.list / ConnersHua RuleGo Advertising.list / anti-AD surge.txt / AdGuard、SMAdHosts、AWAvenue hosts，及 Sigmob 等官方文档。每个域名均有上述来源之一，没有凭空编的域名。
 # 域名数：95（去重后；原默认组 57 条 + 原待验证组 38 条，2026-12-13 整合为一份）
-# 实测说明：作者自 2026-11-08 起长期实测（两组同开，含原待验证组），开屏广告基本消失，两组同开长期实测可行，整合版与之域名集合完全一致；早期曾出现发烫，长期使用后确认可行、未再报告发烫，不保证所有设备都无发烫。
+# 实测说明：作者自 2026-11-08 起长期实测（两组同开，含原待验证组），开屏广告基本消失，两组同开长期实测可行，整合版与之域名集合完全一致；早期发烫经确认是充电原因，与规则无关。
 # 风险提示：下方后半部分含共享/配置/上报/通用 API 域，kepler.jd.com 会断第三方 App 内嵌京东购物入口，bytecdn.cn / tosv.byted.org 等可能断正文图片/视频，相关注释已逐条保留；介意者自行删对应行。
 # 共享正文裸域（toutiao.com / qq.com / baidu.com / jd.com / snssdk.com / pstatp.com 等）一律未拦，只拦专用子域。
 # 格式：Shadowrocket 规则，DOMAIN-SUFFIX,<域名>,REJECT
