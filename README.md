@@ -1,10 +1,10 @@
 # Shadowrocket 开屏广告屏蔽规则
 
-一份给小火箭（Shadowrocket）用的域名拦截规则集，用来屏蔽中文 App 的开屏广告。共 **95 条**域名，格式 `DOMAIN-SUFFIX,<域名>,REJECT`。
+一份给小火箭（Shadowrocket）用的域名拦截规则集，用来屏蔽中文 App 的开屏广告。共 **130 条**域名，格式 `DOMAIN-SUFFIX,<域名>,REJECT`。
 
 ## 这是什么、怎么来的
 
-- 起点是 [Swipt](https://swipt.io) 官方 Swiplets 里的 `skip-chinese-ads`（[swipt-automation/official-swiplets](https://github.com/swipt-automation/official-swiplets)，`skip-chinese-ads/src/rules.ts`，commit `c15eefc38bced2c3414cb584903328bd2bac5b19`）。它统计了 234 个 App 的开屏广告各用了哪个广告 SDK，共 19 个 SDK，App 与 SDK 的对照见本仓库 [`app-sdk-table.md`](app-sdk-table.md)。
+- 起点是 [Swipt](https://swipt.io) 官方 Swiplets 里的 `skip-chinese-ads`（[swipt-automation/official-swiplets](https://github.com/swipt-automation/official-swiplets)，`skip-chinese-ads/src/rules.ts`，版本 0.2.0，commit `ba62b7b`，2026-12-13 同步）。它统计了 297 个 App 的开屏广告各用了哪个广告 SDK，共 35 个 SDK，App 与 SDK 的对照见本仓库 [`app-sdk-table.md`](app-sdk-table.md)。
 - Swipt 是在屏幕上点「跳过」（UI 层，且需要 iOS 27）；本规则是在网络层拦广告请求域名，iOS 26 的小火箭就能用。两者不是一回事：**拦域名 ≠ 点跳过**，有的 App 拉不到广告直接进主界面，有的会卡几秒等超时，有的可能白屏/重试，效果逐个 App 实测。
 - `rules.ts` 里只有 UI 类名、没有域名，所以域名是按 SDK 对照表，另行从公开规则库和官方文档核对出来的，每个域名都有来源，没有凭空编的。
 
@@ -18,40 +18,58 @@
 - 官方文档（Sigmob 竞价接口、友盟、TopOn 等）
 - 另有少量域名经实测请求日志核对出现过；已被后缀覆盖的子域不重复成行（如 `sdk.e.qq.com` 被 `e.qq.com` 覆盖）。
 
-## 覆盖情况（13 / 19 个 SDK）
+## 覆盖情况（26 / 35 个 SDK）
 
-| SDK | 覆盖 App 数 | 域名条数（整合版） | 说明 |
+| SDK | 覆盖 App 数 | 域名条数 | 说明 |
 |---|---|---|---|
-| csj 穿山甲 | 117 | 13 + 12 | 含 snssdk/toutiao 配置上报域、bytecdn.cn、tosv.byted.org（见风险） |
-| gdt 广点通 | 110 | 8 + 3 | 含 beacon/btrace/l.qq.com |
+| csj 穿山甲 | 155 | 25 | 含 snssdk/toutiao 配置上报域、bytecdn.cn、tosv.byted.org（见风险） |
+| gdt 广点通 | 150 | 11 | 含 beacon/btrace/l.qq.com |
+| kuaishou 快手 | 73 | 14 | 含 js-ad.a.yximgs.com |
+| baidu 百度百青藤 | 69 | 14 | 含 hm.baidu.com、afd/ada.baidu.com |
+| meishu 美数聚合 | 56 | 3 | 1rtb.net/.com/.cn；聚合平台，下游穿山甲/广点通等靠各组覆盖 |
+| beizi 倍孜 AdScope | 50 | 1 | 聚合平台，拦 beizi.biz 只断聚合配置；卡顿先删这一条 |
+| sigmob Sigmob | 34 | 2 | 官方接口 adservice.sigmob.cn 已被 sigmob.cn 后缀覆盖 |
+| ubix UBiX | 28 | 1 | ubixioe.com 与 UBiX 的关联仅见于通用去广告列表，无官方证据 |
+| jd 京东 JAD | 28 | 20 | 含 kepler 等，见风险 |
 | tencent 腾讯 | 23 | 与 gdt 共用 | 靠 gdt 组覆盖 |
-| baidu 百度百青藤 | 53 | 11 + 1 | 含 hm.baidu.com |
-| kuaishou 快手 | 51 | 13 + 1 | 含 js-ad.a.yximgs.com |
-| beizi 倍孜 AdScope | 40 | 1 | 聚合平台，拦 beizi.biz 只断聚合配置，底层广告仍走 csj/gdt 等；卡顿先删这一条 |
-| ubix UBiX | 27 | 1 | ubixioe.com 与 UBiX 的关联仅见于通用去广告列表，无官方证据 |
-| sigmob Sigmob | 24 | 2 | 官方接口 adservice.sigmob.cn 已被 sigmob.cn 后缀覆盖 |
-| jd 京东 JAD | 22 | 5 + 15 | 含 kepler 等，见风险 |
-| tobid TopOn / WindMill | 12 | 2 | 聚合平台，同 beizi |
-| adgain AdGain | 6 | 1 | 两个通用列表一致收录，无官方文档 |
 | bytedance 字节 BDA | 20 | 与 csj 共用 | 靠 csj 间接覆盖 |
-| pangle 穿山甲国际版 | 8 | 已在 csj 组 | pangle.io / pangle.cn / pangleglobal.com |
-| umeng 友盟（弹窗关闭组） | — | 3 | 主要是统计/推送 |
-| tmead（弹窗关闭组） | — | 3 | 未经开屏场景单独验证 |
+| tobid TopOn / WindMill | 13 | 2 | 聚合平台，同 beizi |
+| pangle 穿山甲国际版 | 9 | 已在 csj 组 | pangle.io / pangle.cn / pangleglobal.com |
+| adgain AdGain | 6 | 1 | 两个通用列表一致收录，无官方文档 |
+| flink FLink/Funlink | 9 | 1 | adfunlink.com 多库收录，身份对应为推断 |
+| dcloud DCloud uni-ad | 8 | 1 | dcad01.com 广告业务域；开屏渠道靠 csj/gdt/快手/百度等各组覆盖 |
+| qumeng 趣盟 | 5 | 3 | api.jietuhb.com、api.qttunion.com、aiclk.com |
+| oneAd 优酷 OneAd | 4 | 4 | 优酷广告专用子域，未证实开屏请求必走此域，属候选覆盖 |
+| lingye 领页 | 3 | 2 | api/bid.shanghailingye.cn |
+| tanx 阿里妈妈 Tanx | 3 | 1 | tanx.com 广告交易专用域，媒体后台一并被拦 |
+| jiguang 极光/天目 | 2 | 2 | 天目 admobile.top、tianmu.mobi；极光本体请求域未覆盖，jiguang.cn/jpush.cn 为推送共享域绝不整拦 |
+| menta 芒拓 | 2 | 2 | mentamob.com、advlion.com |
+| octopus 章鱼聚合 | 2 | 2 | adintl.cn、zhangyuyidong.cn |
+| taku Taku | 2 | 1 | 主请求域 anythinktech.com 已在 tobid 组，另补 toponadss.com |
+| mintegral | 1 | 3 | mintegral.net/.com、rayjump.com |
+| wangmai 旺脉 XAd | 1 | 1 | adwangmai.com |
+| adscope 倍孜（弹窗关闭组） | 2 | 6 | 与 beizi 同源的品牌直属域 |
+| umeng 友盟（弹窗关闭组） | 30 | 3 | 主要是统计/推送 |
+| tmead（弹窗关闭组） | 9 | 3 | 未经开屏场景单独验证 |
+| hc（弹窗关闭组，候选） | 18 | 1 | hc-ssp.sm.cn 神马 SSP，四库收录，与 hc 标识对应未确认 |
 
-合计 95 条。覆盖计数口径：bytedance 与 csj 同属字节域名家族、tencent 与 gdt 共用，故计覆盖；dcloud 聚合第三方 SDK、无自有广告域，故计未覆盖（见下）。共享正文裸域（toutiao.com、qq.com、baidu.com、jd.com、snssdk.com、pstatp.com 等）一律未拦，只拦专用子域。
+合计 130 条。覆盖计数口径：bytedance 与 csj 同属字节域名家族、tencent 与 gdt 共用、pangle 已在 csj 组，故计覆盖；dcloud 为聚合框架，开屏靠渠道组覆盖、另有 dcad01.com 业务域，故计覆盖。其中 oneAd 为候选覆盖、jiguang 仅覆盖天目、meishu/qumeng/octopus 等聚合类只断自有广告与聚合配置，下游靠各组覆盖。共享正文裸域（toutiao.com、qq.com、baidu.com、jd.com、snssdk.com、pstatp.com、youku.com、jiguang.cn/jpush.cn 等）一律未拦，只拦专用子域/专用域。
 
-### 未覆盖的 SDK（未找到可靠专用域名，不猜）
+### 未覆盖的 SDK（9 个，公开库无收录，不猜）
 
-- **cjzf（5 个 App）、cxh（9）、flink（7）、sdm（11）、xhLaunchAd（15）**：无可靠专用域名。
-- **dcloud（7）**：uni-ad 是聚合框架，无自有广告域，靠它聚合的 csj/gdt/kuaishou/baidu/sigmob 间接覆盖。
-- **meishu、qumeng、fln、hc（弹窗关闭组，hc 有 17 个 App）**：无可靠专用域名，广告实际走其聚合的各平台域名。
+已用现成公开库原文批量匹配（blackmatrix7、ConnersHua、anti-AD、AWAvenue、SMAdHosts、luestr 广告平台拦截器），以下在库里无对应收录：
 
-这些 SDK 的 App 开屏广告仍可能出现，需要抓包找域名或等公开库更新。
+- **xhLaunchAd（17 个 App）**：开源开屏 UI 组件（CoderZhuXH/XHLaunchAd），素材 URL/本地图片由宿主 App 下发，无 SDK 服务器域名可拦，靠宿主广告渠道组覆盖。
+- **sdm（12）、cxh（10）、cjzf（8）、cxjs（6）、dn（1）、nangua（1）**：公开库无收录，身份亦未确认。
+- **nad（4）、bdnc（2，百度自有开屏）**：无专属域收录，靠百度组覆盖。
+- 弹窗关闭组 **fln（2）** 公开库无收录；hc 已加候选域（见上表）。
+
+这些 SDK 的 App 开屏广告仍可能出现（多数 App 同时接已覆盖 SDK，实际仍可能被拦），需要抓包找域名或等公开库更新。
 
 ## 用法（Shadowrocket）
 
 1. 小火箭 → 配置 → ⓘ → 规则 → 右上角 + → 添加规则集。
-2. 类型选 **RULE-SET**，粘贴规则文件的 URL（本仓库 `shadowrocket-ads-block.list` 的 raw 链接，或 jsDelivr 链接），策略选 **REJECT**。两个链接二选一，可直接复制粘贴：
+2. 类型选 **RULE-SET**，粘贴规则文件的 URL，策略选 **REJECT**。两个链接二选一，可直接复制粘贴：
    - GitHub raw：https://raw.githubusercontent.com/simonming8888/shadowrocket-ads-block/main/shadowrocket-ads-block.list
    - jsDelivr（国内更稳）：https://cdn.jsdelivr.net/gh/simonming8888/shadowrocket-ads-block@main/shadowrocket-ads-block.list
 3. `.list` 是规则集文件、没有 `[Rule]` 头，不是 `.conf`，不能当配置导入；本地导入走「本地规则集」，不要写 `RULE-SET,<本地路径>`。
@@ -61,7 +79,7 @@
 ## 实测结论
 
 - 作者自 **2026-11-08** 起长期实测：开屏广告基本消失；**收益类（激励视频）广告仍在，属正常**，那是用户主动点的、走另外的接口，不在开屏这套域名里。
-- 最初规则分两组：默认组 57 条 + 待验证组 38 条（共享/配置/上报/通用 API 域）。待验证组长期实测可行后，**2026-12-13 整合为一份 95 条**，即本文件。
+- 最初规则分两组：默认组 57 条 + 待验证组 38 条（共享/配置/上报/通用 API 域）。待验证组长期实测可行后，**2026-12-13 整合为一份 95 条**；同日同步上游 0.2.0（297 App / 35 SDK），新增 35 条至 **130 条**，新增域名未经作者长期实测，逐条来源见规则注释。
 - 早期曾以为启用待验证组导致手机发烫，后确认是充电原因，与规则无关；两组同开长期使用无发烫问题。
 
 ## 风险
@@ -69,15 +87,16 @@
 - 拦域名后个别 App 可能卡几秒、白屏或重试，只能逐个实测；某 App 异常，先在小火箭请求日志里看它被拦了哪个域，删对应行。
 - `kepler.jd.com` 是京东开普勒开放平台，承接第三方 App 内嵌京东购物入口（如手机百度「京东特供」入口），拦了会断这类购物入口，介意者自行删该行。
 - `bytecdn.cn`、`tosv.byted.org` 是字节通用素材 CDN/对象存储，广告素材与正文素材共用，拦了可能断正文图片/视频；`img-x.jd.com`、`dgstatic.jd.com` 分别是京东图片 CDN 与静态资源域，拦了可能商品图/页面样式异常。这些警告注释在规则文件里逐条保留。
+- `tanx.com`、`mintegral.com`、`adscope.*` 等专用裸域会连带拦掉对应平台的媒体后台/官网，介意者删对应行。
 - 部分 SDK 域名可能已变更，公开库更新有滞后。
 
 ## 验证
 
-整合时用程序校验（2026-12-13）：整合版 95 条、去重无重复、格式全合法，且域名集合与整合前两文件（57 + 38）完全一致，不丢不增。
+同步上游 0.2.0 时用程序校验（2026-12-13）：130 条、去重无重复、格式全合法，且原整合版 95 条是新集合的子集（一条未删），新增 35 条。
 
 ```
-merged rule_lines=95 unique=95 bad_format=[] duplicates=[]
-set_equal_to_original_57_plus_38=True
+rule_lines=130 unique=130 bad_format=[] duplicates=[]
+original_95_subset_of_new=True new_domains=35
 ALL CHECKS PASSED
 ```
 

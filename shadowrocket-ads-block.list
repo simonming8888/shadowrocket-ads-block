@@ -1,14 +1,14 @@
 # Shadowrocket 开屏广告屏蔽规则（整合版）
-# 基于 swipt-automation/official-swiplets 的 skip-chinese-ads App-SDK 对照（rules.ts，commit c15eefc38bced2c3414cb584903328bd2bac5b19）
+# 基于 swipt-automation/official-swiplets 的 skip-chinese-ads App-SDK 对照（rules.ts，版本 0.2.0，commit ba62b7b，297 个 App / 35 个 SDK）
 # 域名来源：公开规则库 CatherineLorraine splash_sdk.conf / blackmatrix7 Advertising.list / ConnersHua RuleGo Advertising.list / anti-AD surge.txt / AdGuard、SMAdHosts、AWAvenue hosts，及 Sigmob 等官方文档。每个域名均有上述来源之一，没有凭空编的域名。
-# 域名数：95（去重后；原默认组 57 条 + 原待验证组 38 条，2026-12-13 整合为一份）
-# 实测说明：作者自 2026-11-08 起长期实测（两组同开，含原待验证组），开屏广告基本消失，两组同开长期实测可行，整合版与之域名集合完全一致；早期发烫经确认是充电原因，与规则无关。
+# 域名数：130（去重后；原整合版 95 条 + 2026-12-13 同步上游 0.2.0 新增 35 条，原 95 条一条未删）
+# 实测说明：原 95 条作者自 2026-11-08 起长期实测（两组同开），开屏广告基本消失；2026-12-13 同步上游 0.2.0 新增 35 条，未经作者长期实测，逐条来源见下方注释；早期发烫经确认是充电原因，与规则无关。
 # 风险提示：下方后半部分含共享/配置/上报/通用 API 域，kepler.jd.com 会断第三方 App 内嵌京东购物入口，bytecdn.cn / tosv.byted.org 等可能断正文图片/视频，相关注释已逐条保留；介意者自行删对应行。
-# 共享正文裸域（toutiao.com / qq.com / baidu.com / jd.com / snssdk.com / pstatp.com 等）一律未拦，只拦专用子域。
+# 共享正文裸域（toutiao.com / qq.com / baidu.com / jd.com / snssdk.com / pstatp.com / youku.com / jpush.cn 等）一律未拦，只拦广告专用子域/专用域。
 # 格式：Shadowrocket 规则，DOMAIN-SUFFIX,<域名>,REJECT
 # License: GPL-3.0（见仓库 LICENSE）
 
-# --- csj（穿山甲，117 个 App）---
+# --- csj（穿山甲，155 个 App）---
 DOMAIN-SUFFIX,ad.toutiao.com,REJECT
 # adcdn.bytecdn.cn 与下方 bytecdn.cn 后缀冗余，保留作用户删 bytecdn.cn 时的兜底
 DOMAIN-SUFFIX,adcdn.bytecdn.cn,REJECT
@@ -24,7 +24,7 @@ DOMAIN-SUFFIX,pangolinsdk.com,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao-b.com,REJECT
 
-# --- gdt（广点通 / 优量汇，110 个 App）---
+# --- gdt（广点通 / 优量汇，150 个 App）---
 DOMAIN-SUFFIX,adsdk.qq.com,REJECT
 DOMAIN-SUFFIX,adsfile.qq.com,REJECT
 DOMAIN-SUFFIX,adsworld.qq.com,REJECT
@@ -34,7 +34,7 @@ DOMAIN-SUFFIX,gdtimg.com,REJECT
 DOMAIN-SUFFIX,pgdt.gtimg.cn,REJECT
 DOMAIN-SUFFIX,ugdtimg.com,REJECT
 
-# --- baidu（百度百青藤，53 个 App）---
+# --- baidu（百度百青藤，69 个 App）---
 DOMAIN-SUFFIX,adm.baidu.com,REJECT
 DOMAIN-SUFFIX,adscdn.baidu.com,REJECT
 DOMAIN-SUFFIX,bdadsp.com,REJECT
@@ -47,7 +47,7 @@ DOMAIN-SUFFIX,mssp.baidu.com,REJECT
 DOMAIN-SUFFIX,pos.baidu.com,REJECT
 DOMAIN-SUFFIX,union.baidu.com,REJECT
 
-# --- kuaishou（快手磁力引擎，51 个 App）---
+# --- kuaishou（快手磁力引擎，73 个 App）---
 DOMAIN-SUFFIX,ad.kuaishou.com,REJECT
 DOMAIN-SUFFIX,ad.partner.gifshow.com,REJECT
 DOMAIN-SUFFIX,adbkwai.com,REJECT
@@ -62,21 +62,21 @@ DOMAIN-SUFFIX,e.kuaishou.cn,REJECT
 DOMAIN-SUFFIX,e.kuaishou.com,REJECT
 DOMAIN-SUFFIX,union.kuaishou.com,REJECT
 
-# --- beizi（倍孜 AdScope，40 个 App）---
+# --- beizi（倍孜 AdScope，50 个 App）---
 DOMAIN-SUFFIX,beizi.biz,REJECT
 
-# --- ubix（UBiX，27 个 App）---
+# --- ubix（UBiX，28 个 App）---
 # ubixioe.com 与 UBiX 的关联仅见于通用去广告列表，无官方证据（UBiX 官网是 ubixai.com）。
 DOMAIN-SUFFIX,ubixioe.com,REJECT
 
-# --- sigmob（Sigmob，24 个 App）---
+# --- sigmob（Sigmob，34 个 App）---
 DOMAIN-SUFFIX,sigmob.cn,REJECT
 DOMAIN-SUFFIX,sigmob.com,REJECT
 
-# --- gdt / tencent（广点通，110+23 个 App，含腾讯变体）---
+# --- gdt / tencent（广点通，150+23 个 App，含腾讯变体）---
 # 无额外域名，与 gdt 共用 gdt.qq.com / e.qq.com 等。
 
-# --- jd（京东 JAD，22 个 App）---
+# --- jd（京东 JAD，28 个 App）---
 DOMAIN-SUFFIX,ads-union.jd.com,REJECT
 DOMAIN-SUFFIX,ads.union.jd.com,REJECT
 DOMAIN-SUFFIX,bdsp.x.jd.com,REJECT
@@ -86,34 +86,38 @@ DOMAIN-SUFFIX,xlog.jd.com,REJECT
 # --- bytedance（字节 BDA，20 个 App）---
 # 无自有专用域名，与 csj/穿山甲共用 pangolin/snssdk 家族域名，见 csj 组。
 
-# --- xhLaunchAd（XHLaunchAd，15 个 App）---
-# 未找到可靠专用域名，未覆盖。见 README。
+# --- xhLaunchAd（XHLaunchAd，17 个 App，无自有域）---
+# 开源开屏 UI 组件（github.com/CoderZhuXH/XHLaunchAd）：素材 URL/本地图片由宿主 App 下发，无 SDK 服务器域名可拦，靠宿主广告渠道组覆盖。
 
-# --- tobid（TopOn / WindMill，12 个 App）---
+# --- tobid（TopOn / WindMill，13 个 App）---
 DOMAIN-SUFFIX,anythinktech.com,REJECT
 DOMAIN-SUFFIX,toponad.com,REJECT
 
-# --- sdm（SDM，11 个 App）---
-# 未找到可靠专用域名，未覆盖。见 README。
+# --- sdm（SDM，12 个 App）---
+# 公开规则库批量匹配无收录，未覆盖，不猜。见 README。
 
-# --- cxh（CXH，9 个 App）---
-# 未找到可靠专用域名，未覆盖。见 README。
+# --- cxh（CXH，10 个 App）---
+# 公开规则库批量匹配无收录，未覆盖，不猜。见 README。
 
-# --- pangle（穿山甲国际版）---
+# --- pangle（穿山甲国际版，9 个 App）---
 # 与 csj 共用同一批域名（pangle.io / pangle.cn / pangleglobal.com 已在 csj 组），无额外域名。
 
-# --- dcloud（DCloud uni-ad，7 个 App）---
-# 未找到可靠专用域名，未覆盖。见 README。
+# --- dcloud（DCloud uni-ad，8 个 App）---
+# uni-ad 为聚合框架，开屏渠道为穿山甲/优量汇/快手/百度/Sigmob/倍孜/章鱼等（官方文档渠道列表），靠各组覆盖；
+# dcad01.com 为 DCloud 广告业务域（官方文档 engine.dcad01.com/xcx.dcad01.com），AWAvenue、anti-AD 收录两子域。
+DOMAIN-SUFFIX,dcad01.com,REJECT
 
-# --- flink（FLink，7 个 App）---
-# 未找到可靠专用域名，未覆盖。见 README。
+# --- flink（FLink/Funlink，9 个 App）---
+# adfunlink.com：Funlink 广告平台官方域；anti-AD、luestr 广告平台拦截器收录裸域，
+# AWAvenue、SMAdHosts 收录 ads/adtracker.adfunlink.com。FLink 与 Funlink 身份对应为推断，域名本身多源收录。
+DOMAIN-SUFFIX,adfunlink.com,REJECT
 
 # --- adgain（AdGain，6 个 App）---
 # xadsmartget.adgain.cn：两个通用列表一致收录，无官方文档。
 DOMAIN-SUFFIX,xadsmartget.adgain.cn,REJECT
 
-# --- cjzf（CJZF，5 个 App）---
-# 未找到可靠专用域名，未覆盖。见 README。
+# --- cjzf（CJZF，8 个 App）---
+# 公开规则库批量匹配无收录，未覆盖，不猜。见 README。
 
 # ============================================================
 # 以下为原待验证组（38 条），2026-12-13 经长期实测后并入整合版。
@@ -178,3 +182,114 @@ DOMAIN-SUFFIX,tmeadcomm.y.qq.com,REJECT
 DOMAIN-SUFFIX,umeng.com,REJECT
 DOMAIN-SUFFIX,umengcloud.com,REJECT
 DOMAIN-SUFFIX,umtrack.com,REJECT
+
+# ============================================================
+# 以下为 2026-12-13 同步上游 skip-chinese-ads 0.2.0 新增 SDK 组（31 条）。
+# 域名来源：ConnersHua RuleGo / blackmatrix7 / AWAvenue / anti-AD / AdGuard
+# 公开规则库与各 SDK 官方文档逐条核对；聚合平台（meishu/qumeng/octopus/taku）
+# 拦自有域只断自有广告与聚合配置，下游穿山甲/广点通等靠上方各组覆盖。
+# ============================================================
+
+# --- meishu（美数聚合 AdMate，56 个 App）---
+# 1rtb.net/.com：ConnersHua、blackmatrix7、AWAvenue、anti-AD 多库收录，sdk.1rtb.net 为广告请求端点。
+DOMAIN-SUFFIX,1rtb.net,REJECT
+DOMAIN-SUFFIX,1rtb.com,REJECT
+# 1rtb.cn：仅 anti-AD 收录，与美数同运营方证据为 admate.cn 证书 SAN 含 *.1rtb.cn。
+DOMAIN-SUFFIX,1rtb.cn,REJECT
+
+# --- qumeng（趣盟，5 个 App）---
+# api.jietuhb.com：AWAvenue、SMAdHosts 收录；Taku 帮助文档 QuMeng 错误码一节亦以 api.jietuhb.com/v6/json 为趣盟请求端点。
+DOMAIN-SUFFIX,api.jietuhb.com,REJECT
+# api.qttunion.com：anti-AD 收录，趣盟官方域的专用 API 子域（勿拦 qttunion.com 裸域）。
+DOMAIN-SUFFIX,api.qttunion.com,REJECT
+# aiclk.com：点冠广告平台专用域，多库收录，范围比趣盟本身宽。
+DOMAIN-SUFFIX,aiclk.com,REJECT
+
+# --- oneAd（优酷 OneAd，4 个 App）---
+# 以下为优酷广告专用子域（AdGuard/ConnersHua/AWAvenue 收录）；未证实 OneAd 开屏请求必走此域，属候选覆盖。
+DOMAIN-SUFFIX,ad.youku.com,REJECT
+DOMAIN-SUFFIX,adx-open-service.youku.com,REJECT
+DOMAIN-SUFFIX,ykad-data.youku.com,REJECT
+DOMAIN-SUFFIX,cad.youku.com,REJECT
+
+# --- lingye（领页，3 个 App）---
+# api.shanghailingye.cn：AWAvenue 收录，领页官方域的广告 API 子域。
+DOMAIN-SUFFIX,api.shanghailingye.cn,REJECT
+# bid.shanghailingye.cn：AWAvenue 收录，领页竞价请求子域。
+DOMAIN-SUFFIX,bid.shanghailingye.cn,REJECT
+
+# --- tanx（阿里妈妈 Tanx，3 个 App）---
+# tanx.com 为阿里妈妈广告交易专用域；副作用：媒体后台 www.tanx.com 一并被拦。
+DOMAIN-SUFFIX,tanx.com,REJECT
+
+# --- jiguang（极光/天目，2 个 App）---
+# admobile.top / tianmu.mobi 为天目广告专用域（ConnersHua/blackmatrix7 收录）。
+# 极光本体请求域未找到可靠专用子域；jiguang.cn/jpush.cn 是推送共享域，绝不能整拦。
+DOMAIN-SUFFIX,admobile.top,REJECT
+DOMAIN-SUFFIX,tianmu.mobi,REJECT
+
+# --- menta（芒拓 Menta，2 个 App）---
+# mentamob.com：Menta 官方域（官网自述 SDK 变现平台），通用去广告规则收录。
+DOMAIN-SUFFIX,mentamob.com,REJECT
+# advlion.com：AWAvenue 收录（adx-saas.advlion.com），app-ads.txt 体系中为广告系统域名。
+DOMAIN-SUFFIX,advlion.com,REJECT
+
+# --- octopus（章鱼聚合，2 个 App）---
+# adintl.cn：ConnersHua RuleGo Advertising.list 收录的广告专用域。
+DOMAIN-SUFFIX,adintl.cn,REJECT
+# zhangyuyidong.cn：AWAvenue 收录 adm/sdk/sdklog.zhangyuyidong.cn，章鱼广告请求/配置/日志子域同属此域。
+DOMAIN-SUFFIX,zhangyuyidong.cn,REJECT
+
+# --- taku（Taku/TopOn，2 个 App）---
+# 主请求域 anythinktech.com 已在上方 tobid 组；此处补 toponadss.com。
+DOMAIN-SUFFIX,toponadss.com,REJECT
+
+# --- mintegral（1 个 App）---
+# mintegral.net：Mintegral 主域，SDK 请求与官网同属此域家族。
+DOMAIN-SUFFIX,mintegral.net,REJECT
+# mintegral.com：Mintegral 官方域，app-ads.txt DIRECT 声明域，含 api/ss-api 请求子域。
+DOMAIN-SUFFIX,mintegral.com,REJECT
+# rayjump.com：AdGuard Mobile Ads filter 收录；Mintegral 官方文档 CDN 为 cdn-adn.rayjump.com，SDK setting/analytics/configure 子域均在此域。
+DOMAIN-SUFFIX,rayjump.com,REJECT
+
+# --- wangmai（旺脉 XAd，1 个 App）---
+# adwangmai.com：AWAvenue 系规则收录 sdk.mobads.adwangmai.com、adx.adwangmai.com，旺脉广告专用域。
+DOMAIN-SUFFIX,adwangmai.com,REJECT
+
+# --- adscope（倍孜 AdScope，弹窗关闭组 2 个 App）---
+# 与 beizi 同源，beizi.biz 已在上方 beizi 组；以下为品牌直属域，
+# 均见于 luestr ProxyResource「广告平台拦截器」倍孜组收录。
+# ad-scope.com.cn：倍孜 AdScope 品牌域，上述拦截器收录。
+DOMAIN-SUFFIX,ad-scope.com.cn,REJECT
+# adscope.com.cn：倍孜 AdScope 品牌域，上述拦截器收录。
+DOMAIN-SUFFIX,adscope.com.cn,REJECT
+# adscope.cn：倍孜 AdScope 品牌域，上述拦截器收录。
+DOMAIN-SUFFIX,adscope.cn,REJECT
+# adscope.xyz：倍孜品牌冷门域，仅见规则库收录、无 SDK 请求实证，价值低，介意者可删。
+DOMAIN-SUFFIX,adscope.xyz,REJECT
+# beizi.info：倍孜品牌冷门域，仅见规则库收录、无 SDK 请求实证，价值低，介意者可删。
+DOMAIN-SUFFIX,beizi.info,REJECT
+# beizi.online：倍孜品牌冷门域，仅见规则库收录、无 SDK 请求实证，价值低，介意者可删。
+DOMAIN-SUFFIX,beizi.online,REJECT
+
+# --- baidu 补条 ---
+# afd.baidu.com：百度广告子域（通用规则库收录）；bdnc 百度自有开屏无专属域来源，不能断言拦得住。
+DOMAIN-SUFFIX,afd.baidu.com,REJECT
+# ada.baidu.com：anti-AD、SMAdHosts 收录（竞价推广），百度广告子域补条；bdnc/nad 无专属域，靠百度组覆盖。
+DOMAIN-SUFFIX,ada.baidu.com,REJECT
+
+# --- hc（弹窗关闭组 18 个 App，候选）---
+# hc-ssp.sm.cn：神马 SSP 广告子域，AWAvenue、ConnersHua、anti-AD、luestr 四库收录；
+# 与上游 hc 标识的对应关系未确认，属候选覆盖，域名本身为广告 SSP 域。
+DOMAIN-SUFFIX,hc-ssp.sm.cn,REJECT
+
+# --- cxjs（6 个 App，未覆盖）---
+# 公开规则库（blackmatrix7/ConnersHua/anti-AD/AWAvenue/SMAdHosts/luestr）批量匹配无收录，不猜。见 README。
+# --- nad（4 个 App，未覆盖）---
+# 公开库无专属收录；出现在百度系 App，靠百度组覆盖。见 README。
+# --- bdnc（百度自有开屏，2 个 App，未覆盖）---
+# 公开库无 bdnc 专属域收录，靠百度组覆盖。见 README。
+# --- dn（1 个 App，未覆盖）---
+# 公开库无收录，身份未确认。见 README。
+# --- nangua（1 个 App，未覆盖）---
+# 公开库无收录，身份未确认。见 README。
