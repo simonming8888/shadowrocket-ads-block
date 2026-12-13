@@ -51,7 +51,9 @@
 ## 用法（Shadowrocket）
 
 1. 小火箭 → 配置 → ⓘ → 规则 → 右上角 + → 添加规则集。
-2. 类型选 **RULE-SET**，粘贴规则文件的 URL（本仓库 `shadowrocket-ads-block.list` 的 raw 链接，或 jsDelivr 链接），策略选 **REJECT**。
+2. 类型选 **RULE-SET**，粘贴规则文件的 URL（本仓库 `shadowrocket-ads-block.list` 的 raw 链接，或 jsDelivr 链接），策略选 **REJECT**。两个链接二选一，可直接复制粘贴：
+   - GitHub raw：https://raw.githubusercontent.com/simonming8888/shadowrocket-ads-block/main/shadowrocket-ads-block.list
+   - jsDelivr（国内更稳）：https://cdn.jsdelivr.net/gh/simonming8888/shadowrocket-ads-block@main/shadowrocket-ads-block.list
 3. `.list` 是规则集文件、没有 `[Rule]` 头，不是 `.conf`，不能当配置导入；本地导入走「本地规则集」，不要写 `RULE-SET,<本地路径>`。
 4. REJECT 集放在 DIRECT 白名单例外**之后**，否则白名单不生效（Shadowrocket 按顺序、命中第一条即停）。
 5. 更新：域名会过期/新增，某 App 开屏复燃时，先看小火箭请求日志里该 App 启动时在请求哪个广告域，再补。
